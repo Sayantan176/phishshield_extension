@@ -1,0 +1,9 @@
+# Browser extension temporary files
+.DS_Store
+*.log
+
+# OS generated files
+Thumbs.db
+
+# Optional: Local environment secrets if you added any
+.env

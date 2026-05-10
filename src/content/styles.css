@@ -1,0 +1,41 @@
+/* The container that holds our Shadow DOM */
+#phishshield-root {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2147483647; /* Ensure it's on top of everything */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* The actual result card */
+.ps-card {
+  width: 320px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  color: #1f2937;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.ps-header { font-weight: 700; font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+.ps-close { cursor: pointer; opacity: 0.5; font-size: 1.2rem; }
+.ps-close:hover { opacity: 1; }
+
+.ps-verdict { font-weight: 800; text-transform: uppercase; margin-bottom: 8px; font-size: 0.9rem; }
+.ps-indicators { margin: 12px 0; padding-left: 18px; font-size: 0.9rem; }
+.ps-indicators li { margin-bottom: 4px; }
+
+/* Dynamic Risk Colors */
+.ps-safe { color: #059669; }
+.ps-suspicious { color: #d97706; }
+.ps-phishing { color: #dc2626; }
+
+.ps-loading { display: flex; align-items: center; gap: 10px; font-style: italic; }

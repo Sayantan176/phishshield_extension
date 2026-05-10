@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "PhishShield",
+  "version": "1.0",
+  "description": "AI-powered phishing protection using Groq llama-3.3-70b.",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://api.groq.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content.js"],
+      "css": ["src/content/styles.css"],
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "src/options/options.html"
+  },
+  "options_page": "src/options/options.html",
+  "web_accessible_resources": [
+  {
+    "resources": ["src/content/styles.css"],
+    "matches": ["<all_urls>"]
+  }
+  ]
+}

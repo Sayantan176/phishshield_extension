@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PhishShield Settings</title>
+  <style>
+    body { font-family: 'Inter', sans-serif; padding: 20px; width: 350px; background-color: #f9fafb; }
+    h2 { color: #111827; font-size: 1.25rem; margin-top: 0; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 6px; }
+    input { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; }
+    button { 
+      background-color: #2563eb; color: white; border: none; padding: 10px 16px; 
+      border-radius: 6px; cursor: pointer; font-weight: 600; width: 100%;
+    }
+    button:hover { background-color: #1d4ed8; }
+    #status { margin-top: 10px; font-size: 0.875rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <h2>PhishShield Settings</h2>
+  <div class="field">
+    <label for="apiKey">Groq API Key</label>
+    <input type="password" id="apiKey" placeholder="Enter your API key">
+  </div>
+  <button id="save">Save Settings</button>
+  <div id="status"></div>
+  <script src="options.js"></script>
+</body>
+</html>
